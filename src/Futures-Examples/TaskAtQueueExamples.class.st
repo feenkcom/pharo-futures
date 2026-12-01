@@ -30,30 +30,24 @@ TaskAtQueueExamples >> checkQueueOrder [
 
 { #category : #examples }
 TaskAtQueueExamples >> removeTask [
-	"Demonstrate removing a task from the queue"
+	"Remove a queued task before the timer reader has established a processing time."
 
 	<gtExample>
-	<return: #TaskAtQueueExamples>
-	| clock queue now task executed |
+	| clock queue task executed |
 	executed := 0.
 	clock := BlSimulatedTime new.
 	queue := TaskAtQueue new clock: clock.
-	now := clock currentTime.
 	task := TaskAtQueueTask
 			valuable: [ executed := executed + 1 ]
-			at: now + 10 seconds
+			at: clock currentTime + 10 seconds
 			entryIdentifier: self class name.
 	queue schedule: task.
-	self assert: executed equals: 0.
-
-	queue pulse.
-	self assert: executed equals: 0.
-
-	queue removeTask: task.
+	self assert: (queue removeTask: task) identicalTo: task.
+	self assert: (queue removeTask: task) isNil.
 	clock wait: 12 seconds.
-
 	queue pulse.
-	self assert: executed equals: 0
+	self assert: executed equals: 0.
+	^ queue
 ]
 
 { #category : #examples }

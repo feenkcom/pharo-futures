@@ -204,10 +204,16 @@ TaskAtQueue >> queueReaderLoop [
 
 { #category : #operations }
 TaskAtQueue >> removeTask: aTaskAtTask [
-	"Remove the supplied task from the queue.
-	Return quietly if the task wasn't in the queue."
+	"Remove the first identical task and answer it, even before the reader has established a processing time."
 
-	queue nextOrNilSuchThat: [ :each | each == aTaskAtTask ]
+	| removed |
+	queue
+		flushAllSuchThat: [ :each | 
+			(removed isNil and: [ each == aTaskAtTask ])
+				ifTrue: [ removed := each.
+					true ]
+				ifFalse: [ false ] ].
+	^ removed
 ]
 
 { #category : #operations }
