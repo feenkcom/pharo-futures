@@ -1,5 +1,5 @@
 {
 	"repositories" : {
-		"github://feenkcom/pharo-beacon/src" : "v0.5.128"
+		"github://feenkcom/beacon-st/src" : "v0.5.129"
 	}
 }
