@@ -8,6 +8,12 @@ Class {
 	#category : #'Futures-Executor'
 }
 
+{ #category : #testing }
+AsyncFutureExecutionProcess >> isTerminated [
+	<return: #Boolean>
+	^self process isNil or: [self process isTerminated]
+]
+
 { #category : #accessing }
 AsyncFutureExecutionProcess >> objectOfInterest [
 	^ self worker
