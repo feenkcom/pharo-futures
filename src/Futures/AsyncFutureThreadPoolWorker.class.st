@@ -147,8 +147,8 @@ AsyncFutureThreadPoolWorker >> isRunning [
 	"Return true if the pool worker is currently running. Please note that the worker is considered running
 	even if it is in the process of shutting down, because it still has to finish the execution of all futures"
 	<return: #Boolean>
-
-	^ monitor critical: [ workerProcess notNil ]
+	^monitor
+		critical: [workerProcess notNil and: [workerProcess isTerminated not]]
 ]
 
 { #category : #'api - accessing' }
