@@ -10,7 +10,7 @@ BaselineOfFutures >> baseline: spec [
 	spec for: #'common' do: [
 		spec
 			baseline: 'FuturesCore' with: [
-				spec repository: 'github://feenkcom/pharo-futures:v0.6.173/src' ].
+				spec repository: 'github://feenkcom/pharo-futures:v0.6.174/src' ].
 
 		spec package: 'Futures-Extra' with: [
 			spec requires: #(#FuturesCore) ].
