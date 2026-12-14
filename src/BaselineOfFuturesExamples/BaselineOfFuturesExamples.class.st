@@ -15,10 +15,12 @@ BaselineOfFuturesExamples >> baseline: spec [
 			spec
 				baseline: 'FuturesTelemetry'
 				with: [ spec repository: 'github://feenkcom/pharo-futures:main/src' ].
-			spec
+			"It depends on Bloc, but cannot be defined explicitly due to Releaser constraints.
+			Check executing `GtRlReleaserExportWorkflow buildGToolkitRelease.`"
+			"spec
 				baseline: 'Bloc'
-				with: [ spec repository: 'github://feenkcom/Bloc:main/src' ].
+				with: [ spec repository: 'github://feenkcom/Bloc:main/src' ]."
 			spec
 				package: #'Futures-Examples'
-				with: [ spec requires: #('Futures' 'FuturesTelemetry' 'Bloc') ] ]
+				with: [ spec requires: #('Futures' 'FuturesTelemetry') ] ]
 ]
