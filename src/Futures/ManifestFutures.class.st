@@ -34,3 +34,8 @@ ManifestFutures class >> mustOnlyDependOn [
 		'System-Time'.
 	}
 ]
+
+{ #category : #testing }
+ManifestFutures class >> shouldValidateBaseline [
+	^ true
+]
